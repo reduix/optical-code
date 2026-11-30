@@ -128,6 +128,4 @@ bio-optical-codes/
 └── paper/
     └── RESEARCH_PAPER.md        # Full formal research paper
 ```
-[![DOI](https://zenodo.org)](https://doi.org)
 
-📄 **Read the Full Paper:** [Beyond Checkerboard Barcodes (Zenodo Preprint)](https://doi.org)
