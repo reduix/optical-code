@@ -1,97 +1,174 @@
-# Bio-Optical Codes (`AethelDisk` & `MorphoGlyph`)
+# Bio-Optical Codes — AethelDisk & MorphoGlyph
 
-Strictly **1-bit Black & White (`0` / `255` ink only)**, zero-QR-square high-density 2D optical data storage systems engineered and verified end-to-end against brutal physical channel distortion (printer ink bleed, optical defocus blur, perspective tilt, radial barrel lens warp, uneven shadow lighting, sensor noise, and heavy physical occlusion).
+**High-density monochrome optical data storage beyond conventional checkerboard barcodes.**
+
+Strictly **1-bit Black & White (`0` / `255` ink only)**, non-QR optical storage architectures engineered around hexagonal lattices and bio-inspired neural glyphs.
+
+The systems are evaluated end-to-end using a four-stage simulated physical channel covering:
+
+- Printer ink bleed and optical defocus blur
+- Perspective distortion and radial barrel lens warp
+- Non-uniform illumination, shadows, and sensor noise
+- Contiguous physical occlusion, tears, and damage
+
+**Important:** All print-and-camera performance figures below are simulation results, not completed physical print experiments. Digital PDF generation and recovery are separately evaluated. Physical printer and smartphone camera validation remain future work.
+
+---
 
 ## Two Complementary Architectures
 
-| System | Design Paradigm | Target Medium | Verified Incompressible Payload | vs. Max QR (`2,953 B`) | Physical Destruction Survived | Bit Errors |
-|---|---|---|---|---|---|---|
-| **AethelRect-3.5MB (`4:3` Archival / PDF)** | **`61×82` Non-QR `4:3` Hex Lattice (`4,984` sectors)** + 28-Stripe `GF(2^8)` MDS + `2D-DFE` / Lossless Book PDF | High-Res Scanner / 2400 DPI Offset Press / Book PDF (`27.87 MB`, `0` attachments) | **3.50 MB** (`3,670,016 B`) | **1,243×** | **15.9%–20.0%** physical damage (`45/50` erasures) & `4,924/4,984` PDF extract | **0 / 29,360,128** |
-| **AethelRect-500KB (`9`-Tile Sweep / PDF)** | **`23×31` Self-ID Hex Lattice (`690` sectors, shared whitening)** + **Compass-Free `BlindTileScanner`** | **9 Overlapping `12 MP` Phone Close-Ups (`Q=88`)** / `3.52 MB` Book PDF | **500.00 KB** (`512,000 B`) | **173.4×** | **8/9 photos have ZERO compass** (`90°` flipped, `0.088px` RMS, `669/690` pkts) | **0 / 4,096,000** |
-| **MorphoRect-250KB (`4-Bit/Shape` Sweep)** | **`32×44` `16-ary` Neural Glyph Grid (`1,380` sectors)** + **Compass-Free `BlindMorphoTileScanner`** | **9 Overlapping `12 MP` Phone Close-Ups (`Q=88`, 0 compasses)** | **250.00 KB** (`256,000 B`) | **86.7×** | **`0/9` tiles have compass** (`90°` flipped, `0.077–0.091px` RMS, `1,330/1,380` pkts) | **0 / 2,048,000** |
-| **MorphoRect-28KB (`Primary Real-World Std`)** | **`11×13` `16-ary` Neural Glyph Card (`141` sectors)** + **`17×17` Poly-5 Mesh + `MorphoGlyphNet`** | **Scalable: `7.0"×8.2"` @ `600 DPI` / `1.75"×2.05"` @ `2400 DPI` + `WhatsApp Q=65` (Pocket `7.3 KB` `3.84"` & `4.0 KB` `2.64"×3.24"` verified!)** | **27.97 KB** (`4.0–28.0 KB`) | **9.7×** (`1.4–9.7×`) | **`0.45` bleed + `1.65 px` shake + `10%` tear (`125/141`) & `Q=65` (`116/141`)** | **0 / 229,104** |
-| **AethelDisk (Archival)** | Circular Hexagonal Honeycomb + Tri-Ring Polar Compass + Pilot 2D-DFE + QC-IRA-LDPC + 16-Stripe `GF(2^8)` Cauchy MDS | High-Res Scanner / 200+ MP Macro (`18,409 × 18,409` px) | **2.00 MB** (`2,097,152 B`) | **710×** | **16.5%** torn edge + thumbprints (up to **28.1%** MDS capacity) | **0 / 16,777,216** |
-| **AethelRect-100KB (`4:3` Full Sensor)** | **`15×19` Non-QR Rectangular Hex Lattice (`254` sectors)** + Toothed Rectangular Bio-Corona + **Poly-5 + `HexResCNN`** + QC-IRA-LDPC + `GF(2^8)` MDS | Exact **`4:3` `12.00 MP` (`3,000×4,000` JPEG Q=90)** (`92.2%` sensor fill) | **100.00 KB** (`102,400 B`) | **34.68×** | **9.21%** torn corner + thumbprints + compass shadow (`31/54` erasures) | **0 / 819,200** |
-| **AethelRect-Print-64KB (`600 DPI` Sweet Spot)** | **`13×17` Non-QR `4:3` Hex Lattice (`206` sectors)** + **`HexResCNN`** + `GF(2^8)` MDS | **`4.6"×3.5"` `600 DPI` Office Paper** + Handheld `12 MP` (`Q=85`) | **64.06 KB** (`65,600 B`) | **22.21×** | **`0.45` heavy bleed + `1.45 px` shake blur** + `9.18%` tear/mud (`25/46` erasures) | **0 / 524,800** |
-| **AethelRect-SS-32KB (Screen Sweet Spot)** | **`11×15` Non-QR `4:3` Hex Lattice (`150` sectors)** + **`HexSSNet`** + `GF(2^8)` MDS | **`~1 MP` (`886×1,150` `Win+Shift+S` JPEG Q=76)** Monitor Screenshot | **32.00 KB** (`32,768 B`) | **11.10×** | **`0.74×` Lanczos resize + JPEG Q=76** (`1/22` erasure, `7.39s` decode) | **0 / 262,144** |
-| **AethelRect-ChatSS-12KB (Uncropped `16:9` Chat)** | **`7×11` Non-QR `16:10` Hex Lattice (`62` sectors)** + **`HexSSNet`** + `GF(2^8)` MDS | **Uncropped `16:9` Chat Upload (`1,024×576` JPEG Q=76)** | **12.00 KB** (`12,288 B`) | **4.16×** | **Survives fullscreen `0.48×` chat cap + Win Photos bars (`60/62` CRC, `4.84s`)** | **0 / 98,304** |
-| **AethelDisk-70KB (Hybrid CNN)** | Crisp `15×15` Circular Hex Mandala (`172` sectors) + **Poly-5 Surface Rectify + `HexResCNN`** + QC-IRA-LDPC + `GF(2^8)` MDS | Exact **`12.00 MP` (`3,464×3,464` JPEG Q=90)** | **70.00 KB** (`71,680 B`) | **24.27×** | **13.78%–16.5%** torn edge + thumbprints + compass shadow | **0 / 573,440** |
-| **AethelDisk-50KB (Mobile)** | Crisp `15×15` Circular Hex Mandala (`172` sectors, smooth circular rim) + Tri-Ring Polar Compass + 2D-DFE + QC-IRA-LDPC + `GF(2^8)` Cauchy MDS | Consumer Camera (`4,178 × 4,178` px) | **50.00 KB** (`51,200 B`) | **17.34×** | **16.5%** torn edge + thumbprints (up to **25.6%** MDS capacity) | **0 / 409,600** |
-| **AethelDisk-20KB (`1 MP` Screen)** | `11×11` Circular Hex Mandala (`74` sectors) + **`HexSSNet`** + QC-IRA-LDPC + `GF(2^8)` MDS | **`~1 MP` (`1,051×1,039` JPEG Q=76)** Monitor Screenshot | **20.00 KB** (`20,480 B`) | **6.94×** | **0.74×–0.78×** fractional resize + JPEG Q=76 (**13.5%** MDS parity) | **0 / 163,840** |
-| **MorphoGlyph** | Twin-Wing Butterfly Bio-Emblem + 16-ary PyTorch STE Neural Bio-Glyphs (`12×12` curved ink strokes = 4 bits/symbol) + `PatchCNN` + QC-IRA-LDPC + 2-Stripe `GF(2^8)` MDS | Standard **12 MP Smartphone Camera** (`3,000 × 3,864` = `11.59 MP`) | **40.00 KB** (`40,960 B`) | **13.9×** | **13.85%** mud stains + scratch + torn wing tip (up to **25.6%** MDS capacity) | **0 / 327,680** |
+| System | Design Paradigm | Target Medium / Scenario | Payload | vs. Max QR (2,953 B) | Simulated Channel Stress / Recovery | Bit Errors |
+|---|---|---|---:|---:|---|---:|
+| **AethelRect-3.5MB** | `61×82` non-QR 4:3 hex lattice, 4,984 sectors, 28-stripe GF(2⁸) MDS, 2D-DFE | High-resolution archival / lossless book PDF | **3.50 MB** | **1,243×** | Up to 20% packet destruction; raster PDF recovery: 4,924/4,984 CRCs | **0 / 29,360,128** |
+| **AethelRect-500KB** | `23×31` self-identifying hex lattice, 690 sectors, compass-free BlindTileScanner | Nine overlapping 12 MP phone close-ups / book PDF | **500 KB** | **173.4×** | 8/9 photos without compass; 90° flipped tile; 669/690 unique packets | **0 / 4,096,000** |
+| **MorphoRect-250KB** | `32×44` 16-ary neural glyph grid, 1,380 sectors, BlindMorphoTileScanner | Nine overlapping 12 MP phone close-ups | **250 KB** | **86.7×** | All nine tiles compass-free; 90° flipped tile; 1,330/1,380 unique packets | **0 / 2,048,000** |
+| **MorphoRect-28KB** | `11×13` 16-ary neural glyph card, 141 sectors, 17×17 Poly-5 mesh, MorphoGlyphNet | Simulated 600 DPI print / JPEG Q=65 chat compression | **27.97 KB** | **9.7×** | Ink bleed 0.45, 1.65 px blur, 10% damage; 125/141 and 116/141 CRC passes | **0 / 229,104** |
+| **AethelDisk-2MB** | Circular hexagonal honeycomb, Tri-Ring Polar Compass, 2D-DFE, QC-IRA-LDPC, 16-stripe GF(2⁸) Cauchy MDS | High-resolution archival storage | **2.00 MB** | **710×** | 16.5% disk destruction; 42/50 maximum stripe erasures | **0 / 16,777,216** |
+| **AethelRect-100KB** | `15×19` rectangular hex lattice, Poly-5 mesh, HexResCNN, QC-IRA-LDPC, GF(2⁸) MDS | Single 12 MP 4:3 smartphone photo | **100 KB** | **34.68×** | 9.21% occlusion; 31 erased sectors within 54-sector MDS capacity | **0 / 819,200** |
+| **AethelRect-Print-64KB** | `13×17` hex lattice, HexResCNN, GF(2⁸) MDS | Simulated 600 DPI office print and handheld camera | **64.06 KB** | **22.21×** | 0.45 ink bleed, 1.45 px blur, 9.18% damage; 181/206 CRC passes | **0 / 524,800** |
+| **AethelRect-SS-32KB** | `11×15` hex lattice, HexSSNet, GF(2⁸) MDS | Approximately 1 MP monitor screenshot, JPEG Q=76 | **32 KB** | **11.10×** | 0.74× resize; 149/150 CRC passes | **0 / 262,144** |
+| **AethelRect-ChatSS-12KB** | `7×11` hex lattice, HexSSNet, GF(2⁸) MDS | Uncropped 1024×576 chat screenshot, JPEG Q=76 | **12 KB** | **4.16×** | 60/62 CRC passes; 4.84 s decoding | **0 / 98,304** |
+| **AethelDisk-70KB** | Circular hex mandala, Poly-5 surface rectification, HexResCNN, QC-IRA-LDPC, GF(2⁸) MDS | Simulated 12 MP smartphone capture | **70 KB** | **24.27×** | 13.78%–16.5% occlusion; hybrid neural equalization | **0 / 573,440** |
+| **AethelDisk-50KB** | Circular hex mandala, Tri-Ring Polar Compass, 2D-DFE, QC-IRA-LDPC, GF(2⁸) MDS | Consumer smartphone camera simulation | **50 KB** | **17.34×** | 16.5% occlusion; up to 25.6% MDS capacity | **0 / 409,600** |
+| **AethelDisk-20KB** | `11×11` circular hex mandala, HexSSNet, QC-IRA-LDPC, GF(2⁸) MDS | Approximately 1 MP monitor screenshot, JPEG Q=76 | **20 KB** | **6.94×** | 0.74×–0.78× resize; 73/74 CRC passes | **0 / 163,840** |
+| **MorphoGlyph-40KB** | Twin-wing butterfly emblem, 16-ary STE-trained neural glyphs, PatchCNN, QC-IRA-LDPC, 2-stripe GF(2⁸) MDS | Simulated 12 MP smartphone capture | **40 KB** | **13.9×** | 13.85% occlusion; 281/344 CRC passes | **0 / 327,680** |
+
+### Infinite-Zoom Vector PDF — 4.50 MB
+
+A separate digital archival experiment encodes both 1-bit hexagonal data and 4-bit neural glyph data as native vector geometry inside an ISO 32000 PDF.
+
+- No embedded raster images.
+- No conventional file attachments.
+- Native TrueType glyph outlines and vector geometry.
+- Two independent recovery methods:
+  - `BlindVectorZoomDecoder`
+  - `DirectVectorGeometryDecoder`
+- Exact recovery across 37,748,736 bits, with zero bit errors.
+
+This is a digital PDF recovery experiment, distinct from physical print-and-camera validation.
+
+---
 
 ## Quick Start
 
+### Installation
+
 ```bash
 pip install -r requirements.txt
+```
 
-# 1. Run 40.00 KB MorphoGlyph Butterfly 12 MP Smartphone Camera Verification (~23s)
+### Individual Verification Commands
+
+```bash
+# 1. MorphoGlyph butterfly — 40 KB
 python main.py morpho-40kb
 
-# 2. Run 50.00 KB AethelDisk 15x15 Smartphone-Scale Verification (~17s)
+# 2. AethelDisk — 50 KB
 python main.py aethel-50kb
 
-# 3. Run 70.00 KB Hybrid AethelDisk + Neural HexResCNN Verification (~27s decode)
+# 3. Hybrid AethelDisk + HexResCNN — 70 KB
 python main.py aethel-70kb
 
-# 4. Run 100.00 KB AethelRect 4:3 (3,000x4,000 12.00 MP) Full-Sensor Verification (~34s decode)
+# 4. AethelRect full-sensor — 100 KB
 python main.py aethel-100kb-rect
 
-# 5. Run Rectangular Print (64 KB @ 600 DPI) + Screenshot (32 KB) Sweet-Spot Verification
+# 5. Rectangular print and screenshot sweet spots
 python main.py aethel-rect-sweetspots
 
-# 6. Run Multi-Paradigm Optical Density Benchmark (1-bit HexCNN vs 2-bit PAM vs Bio-Glyphs)
+# 6. Multi-paradigm optical density benchmark
 python src/aethel_disk/benchmark_methods.py
 
-# 7. Run Rule-3 Evolutionary Physics Optimization (~32s)
+# 7. Rule-3 evolutionary physics optimization
 python main.py aethel-optimize
 
-# 8. Run Full 2.00 MB AethelDisk End-to-End Verification (~5 min)
+# 8. AethelDisk archival verification — 2 MB
 python main.py aethel-2mb
 
-# 9. Run Full 3.50 MB 4:3 Rectangular Archival Verification (~8 min)
+# 9. AethelRect archival verification — 3.5 MB
 python main.py aethel-3.5mb-rect
 
-# 10. Run 500.00 KB Compass-Free 9-Photo Printed-Page Phone Sweep (~4 min)
+# 10. Compass-free 500 KB multi-shot tile sweep
 python main.py aethel-tile-sweep
 
-# 11. Generate & Decode Archival 500 KB & 3.50 MB Last-Page Book PDFs
+# 11. Raster book PDF generation and recovery
 python main.py aethel-pdf-book
 
-# 12. Run 250.00 KB 4-Bit/Shape Compass-Free 9-Tile Phone Sweep + Real vs. Max Analysis
+# 12. MorphoRect 250 KB multi-shot verification
 python main.py morpho-multishot
 
-# 13. Generate Standalone 4-Bit MorphoRect-28KB Real-World Master & Verify 600 DPI + Q=65
+# 13. MorphoRect 28 KB verification
 python main.py morpho-28kb-realworld
 
-# 14. Run Shape-Aware Guided Capture System (Overview Scout -> Distance/Pan Guide -> Early-Stop Decode)
+# 14. Shape-aware guided capture system
 python main.py morpho-guided
 
-# 15. Run Peer-Review Benchmarks (JIT Latency Profile, Optar/JAB Baselines, N=50 Wilson CI, 25-Gen Rule-3 Ablation)
+# 15. Peer-review benchmarks and validation suite
 python main.py reviewer-benchmarks
 
-# 16. Generate Aligned A4 600/300 DPI Real-Print Sheets & PDF Pack
+# 16. Aligned A4 print-sheet generation
 python main.py print-pack
 
-# 17. Generate Infinite-Zoom True Vector PDF (3.50 MB 1-Bit + 1.00 MB 4-Bit) & Run Dual Recovery Algorithms
+# 17. Infinite-zoom 4.50 MB vector PDF generation and recovery
 python main.py vector-pdf
 
-# 18. Blindly Decode Any PNG/JPG Camera Capture, A4 Print Photo, or Screenshot
+# 18. Decode an existing PNG/JPG capture
 python main.py decode-image figures/aethel_100kb_rect_12mp_photo.jpg --preset 100kb_rect
 ```
+
+---
 
 ## Repository Structure
 
 ```text
 bio-optical-codes/
-├── main.py                      # Unified CLI entrypoint
+├── main.py
 ├── requirements.txt
 ├── src/
-│   ├── aethel_disk/             # 2 MB Circular Hexagonal Lattice & 2D-DFE Codec
-│   └── morpho_glyph/            # 12 MP Neural Butterfly Bio-Glyph Codec (PyTorch)
-├── weights/                     # Pre-trained 16-ary MorphoGlyphNet weights
+│   ├── aethel_disk/
+│   │   └── benchmark_methods.py
+│   └── morpho_glyph/
+├── weights/
+│   └── MorphoGlyphNet weights
+└── README.md
+```
 
+---
 
-* **DOI:** [(10.5281/zenodo.24679786)](https://doi.org/10.5281/zenodo.24679787)
+## Validation & Scientific Reproducibility
 
+The current evaluation includes:
 
+- Four-stage physical channel simulation.
+- SHA-256 exact payload verification.
+- QC-LDPC and Cauchy MDS error-recovery evaluation.
+- Multi-seed Monte Carlo validation (N = 50).
+- Evolutionary optimizer ablation against heuristic and random-search baselines.
+- Simulated comparisons with Optar and JAB Code.
+- Raster and vector PDF encoding and recovery.
+
+**Current limitation:** Print-and-camera performance has not yet been established through physical experiments. Real printer, paper, lighting, and smartphone-camera validation is the next phase of this research.
+
+---
+
+## Research Paper
+
+**Beyond Checkerboard Barcodes: Physically Grounded Monochrome Optical Storage from Kilobyte Mobile Bio-Glyphs to Multi-Megabyte Vector Archives**
+
+Author: Reduin Rahman  
+Independent Researcher · November 2026
+
+---
+
+## DOI & Research Archive
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24679787.svg)](https://doi.org/10.5281/zenodo.24679787)
+
+**DOI:** https://doi.org/10.5281/zenodo.24679787
+
+---
+
+## License
+
+Apache License 2.0
+
+See the `LICENSE` file for details.
