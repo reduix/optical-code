@@ -129,3 +129,4 @@ bio-optical-codes/
     └── RESEARCH_PAPER.md        # Full formal research paper
 ```
 
+* ** DOI 10.5281/zenodo.24679786
