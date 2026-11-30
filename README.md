@@ -90,11 +90,7 @@ bio-optical-codes/
 │   ├── aethel_disk/             # 2 MB Circular Hexagonal Lattice & 2D-DFE Codec
 │   └── morpho_glyph/            # 12 MP Neural Butterfly Bio-Glyph Codec (PyTorch)
 ├── weights/                     # Pre-trained 16-ary MorphoGlyphNet weights
-├── results/                     # Verified JSON telemetry & SHA-256 proofs
-├── figures/                     # Overview & macro visual verification plots
-└── paper/
-    └── RESEARCH_PAPER.md        # Full formal research paper
-```
+
 
 * **DOI:** [(10.5281/zenodo.24679786)](https://doi.org/10.5281/zenodo.24679787)
 
