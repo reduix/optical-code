@@ -20,39 +20,6 @@ Strictly **1-bit Black & White (`0` / `255` ink only)**, zero-QR-square high-den
 | **AethelDisk-20KB (`1 MP` Screen)** | `11×11` Circular Hex Mandala (`74` sectors) + **`HexSSNet`** + QC-IRA-LDPC + `GF(2^8)` MDS | **`~1 MP` (`1,051×1,039` JPEG Q=76)** Monitor Screenshot | **20.00 KB** (`20,480 B`) | **6.94×** | **0.74×–0.78×** fractional resize + JPEG Q=76 (**13.5%** MDS parity) | **0 / 163,840** |
 | **MorphoGlyph** | Twin-Wing Butterfly Bio-Emblem + 16-ary PyTorch STE Neural Bio-Glyphs (`12×12` curved ink strokes = 4 bits/symbol) + `PatchCNN` + QC-IRA-LDPC + 2-Stripe `GF(2^8)` MDS | Standard **12 MP Smartphone Camera** (`3,000 × 3,864` = `11.59 MP`) | **40.00 KB** (`40,960 B`) | **13.9×** | **13.85%** mud stains + scratch + torn wing tip (up to **25.6%** MDS capacity) | **0 / 327,680** |
 
-## Visual Proofs
-
-* **500 KB Compass-Free 9-Tile Phone Sweep Proof:** [figures/tile_sweep_500kb_overview.png](figures/tile_sweep_500kb_overview.png)
-* **250 KB `4-Bit/Shape` Multi-Shot Phone Sweep & Ceiling:** [figures/morpho_rect_250kb_multishot_overview.png](figures/morpho_rect_250kb_multishot_overview.png)
-* **28 KB (`MorphoRect-28KB`) Standalone 4-Bit Real-World Card:** [figures/morpho_rect_28kb_master.png](figures/morpho_rect_28kb_master.png)
-* **28 KB `600 DPI` Shake Print & `WhatsApp Q=65` Proof:** [figures/morpho_rect_28kb_overview.png](figures/morpho_rect_28kb_overview.png)
-* **Shape-Aware Guided Capture & Early-Stop Handoff Proof:** [figures/guided_morpho_system_overview.png](figures/guided_morpho_system_overview.png)
-* **Peer-Review Validation (`Optar`/`JAB` Baselines, `N=50` Monte Carlo CI, & `25`-Gen `Rule-3` Ablation):** [figures/reviewer_benchmarks_overview.png](figures/reviewer_benchmarks_overview.png)
-* **Infinite-Zoom True Vector PDF (`3.50 MB` 1-Bit + `1.00 MB` 4-Bit = `4.50 MB` Total, `16.84 MB` Spatial Type0 Vector Font PDF, `0` Raster Images, `4800%` Zoom Proof):** [figures/vector_pdf_zoom_proof.png](figures/vector_pdf_zoom_proof.png) & [figures/bio_optical_vector_max.pdf](figures/bio_optical_vector_max.pdf)
-* **Aligned Printable A4 Test Sheets (`300`/`600 DPI` Safe PDF):** [figures/print_a4_all_3_sheets.pdf](figures/print_a4_all_3_sheets.pdf)
-* **4-Bit/Shape (`16-ary`) vs. 1-Bit Rectangular Trade-Off:** [figures/shape_4bit_vs_1bit_analysis.png](figures/shape_4bit_vs_1bit_analysis.png)
-* **Rectangular Print vs. Screenshot Sweet-Spot Curves:** [figures/rect_sweetspot_curves.png](figures/rect_sweetspot_curves.png)
-* **Rectangular Print 64 KB & Screenshot 32 KB Verification:** [figures/aethel_rect_sweetspots_overview.png](figures/aethel_rect_sweetspots_overview.png)
-* **Uncropped `16:9` Chat Screenshot (`1024×576` `Q=76`) 12 KB Proof:** [figures/aethel_rect_chat_12kb_1024x576_ss.jpg](figures/aethel_rect_chat_12kb_1024x576_ss.jpg)
-* **AethelRect 100 KB (`4:3` `3,000×4,000` `12.00 MP` JPEG Capture):** [figures/aethel_100kb_rect_12mp_photo.jpg](figures/aethel_100kb_rect_12mp_photo.jpg)
-* **AethelRect 100 KB Non-QR Rectangular Master:** [figures/aethel_100kb_rect_master.png](figures/aethel_100kb_rect_master.png)
-* **AethelRect 100 KB Verification Overview:** [figures/aethel_100kb_rect_overview.png](figures/aethel_100kb_rect_overview.png)
-* **AethelDisk 70 KB (`12.00 MP` Damaged JPEG Capture):** [figures/aethel_70kb_12mp_photo.jpg](figures/aethel_70kb_12mp_photo.jpg)
-* **AethelDisk 70 KB Hybrid (`HexResCNN`) Disk:** [figures/aethel_70kb_master.png](figures/aethel_70kb_master.png)
-* **AethelDisk 70 KB Verification:** [figures/aethel_70kb_overview.png](figures/aethel_70kb_overview.png)
-* **AethelDisk 20 KB (`~1 MP` Screenshot Challenge):** [figures/aethel_20kb_ss_live.png](figures/aethel_20kb_ss_live.png)
-* **Multi-Method Density Comparison Chart:** [figures/methods_density_comparison.png](figures/methods_density_comparison.png)
-* **AethelDisk 50 KB Standalone Disk:** [figures/aethel_50kb_master.png](figures/aethel_50kb_master.png)
-* **AethelDisk 50 KB Verification:** [figures/aethel_50kb_overview.png](figures/aethel_50kb_overview.png)
-* **AethelDisk 2 MB Standalone Disk:** [figures/aethel_disk_master.png](figures/aethel_disk_master.png)
-* **AethelDisk 2 MB Verification:** [figures/aethel_2mb_overview.png](figures/aethel_2mb_overview.png)
-* **AethelRect 3.50 MB Archival Sheet:** [figures/aethel_3_5mb_rect_master.png](figures/aethel_3_5mb_rect_master.png)
-* **AethelRect 3.50 MB Verification:** [figures/aethel_3_5mb_rect_overview.png](figures/aethel_3_5mb_rect_overview.png)
-* **MorphoGlyph 40 KB 12 MP Phone Verification:** [figures/morpho_40kb_overview.png](figures/morpho_40kb_overview.png)
-* **AI-Invented 16 B&W Bio-Glyph Alphabet:** [figures/morpho_16_neural_alphabet.png](figures/morpho_16_neural_alphabet.png)
-* **Rule-3 Evolutionary Loss Curve:** [figures/rule3_optimization_curve.png](figures/rule3_optimization_curve.png)
-* **Full Technical Paper:** [paper/RESEARCH_PAPER.md](paper/RESEARCH_PAPER.md)
-
 ## Quick Start
 
 ```bash
@@ -130,4 +97,5 @@ bio-optical-codes/
 ```
 
 * **DOI:** [10.5281/zenodo.24679786](https://doi.org)
+
 
